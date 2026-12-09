@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Admin Portal &amp; Dynamic CMS | Vibrant India Tech</title>
+  <link rel="stylesheet" href="css/style.css?v=20261030-light1">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root, html, body, .admin-body {
+      background-color: #F8FAFC !important;
+      background: #F8FAFC !important;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: #0F172A !important;
+      position: relative;
+      z-index: 1;
+    }
+
+    .admin-header-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      border-radius: 100px;
+      padding: 12px 28px;
+    }
+
+    .admin-title-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(37, 99, 235, 0.08);
+      color: #2563EB;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .admin-login-wrapper {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .admin-login-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 44px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+    }
+
+    .admin-login-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .admin-login-subtitle {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 28px;
+    }
+
+    .admin-dashboard-wrapper {
+      display: none;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* KPI STATS CARDS */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .admin-stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .admin-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .admin-stat-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+      margin-bottom: 8px;
+    }
+
+    .admin-stat-val {
+      font-family: var(--font-mono);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    /* CHARTS CONTAINER */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .chart-card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* NAV TABS */
+    .admin-nav-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tabs-list {
+      display: flex;
+      gap: 6px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 100px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .admin-tab-btn {
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .admin-tab-btn:hover {
+      color: #0F172A;
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .admin-tab-btn.active {
+      background: #0F172A;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-input,
+    input.modal-input,
+    textarea.modal-input,
+    select.modal-input,
+    .cms-panel-card input,
+    .cms-panel-card textarea,
+    .cms-panel-card select {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.15) !important;
+      font-family: var(--font-main);
+      box-shadow: none !important;
+    }
+
+    .admin-search-input {
+      padding: 10px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      font-size: 0.9rem;
+      color: #0F172A;
+      width: 260px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .admin-search-input:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* CMS FORM PANEL */
+    .cms-panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .cms-section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cms-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .cms-field-box,
+    div.cms-field-box {
+      background: #F8FAFC !important;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    }
+
+    .cms-field-box label,
+    .cms-field-box h5,
+    .cms-field-box span,
+    .cms-field-box p,
+    label,
+    h5 {
+      color: #0F172A !important;
+    }
+
+    /* TABLES */
+    .admin-table-container {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .admin-table th {
+      background: #F8FAFC;
+      padding: 16px 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .admin-table td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #0F172A;
+      vertical-align: middle;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .admin-table tr:hover td {
+      background: #F1F5F9;
+    }
+
+    .status-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: #0F172A;
+      cursor: pointer;
+    }
+
+    .admin-delete-btn {
+      background: rgba(239, 68, 68, 0.08);
+      color: #DC2626;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-delete-btn:hover {
+      background: #DC2626;
+      color: #ffffff;
+    }
+
+    .export-btn {
+      background: rgba(16, 185, 129, 0.08);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 10px 18px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .export-btn:hover {
+      background: #10B981;
+      color: #ffffff;
+    }
+
+    @media (max-width: 992px) {
+
+      .admin-stats-grid,
+      .charts-grid,
+      .cms-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+
+<body class="admin-body">
+
+  <!-- Deep Space Background Mesh & Radial Glow (Shared Website Background) -->
+  <div class="bg-grid-pattern"></div>
+  <div class="bg-radial-highlight"></div>
+
+  <!-- Glassmorphism Floating Header -->
+  <header class="site-header site-header-visible" id="siteHeader" style="position: sticky; top: 0; z-index: 1000; padding: 20px 40px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+    <nav class="nav-container" style="max-width: 1400px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border-subtle); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); padding: 12px 28px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="index.html" class="nav-brand">
+          <img src="v copy.png" alt="Vibrant India Tech Logo" class="nav-logo-img" />
+          <span class="nav-brand-text">VIBRANT<span>TECH</span></span>
+        </a>
+        <span class="admin-title-badge">Executive Admin Suite</span>
+      </div>
+
+      <div id="adminUserBlock" style="display: none; align-items: center; gap: 16px; margin-left: auto;">
+        <span style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">👤 Admin Executive</span>
+        <button id="adminLogoutBtn" class="admin-delete-btn" style="padding: 8px 18px; border-radius: 100px;">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- LOGIN SECTION -->
+  <section class="admin-login-wrapper" id="adminLoginSection">
+    <div class="admin-login-card">
+      <h2 class="admin-login-title">Executive Admin Login</h2>
+      <p class="admin-login-subtitle">Sign in to manage leads, analytics, job roles, and live site content.</p>
+
+      <form id="adminLoginForm">
+        <div class="modal-form-group">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" class="modal-input" placeholder="admin" required />
+        </div>
+        <div class="modal-form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" class="modal-input" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="modal-submit-btn">
+          <span>🔓 Sign In to Executive Suite</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SECTION -->
+  <main class="admin-dashboard-wrapper" id="adminDashboardSection">
+
+    <!-- METRICS OVERVIEW -->
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Client Inquiries</div>
+        <div class="admin-stat-val" id="statInquiries">0</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Active Job Applications</div>
+        <div class="admin-stat-val" id="statApplications" style="color: var(--accent-blue);">0</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Project Cost Quotes</div>
+        <div class="admin-stat-val" id="statQuotes" style="color: #059669;">0</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">System Operational Status</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #059669; margin-top: 10px;">
+          <div class="status-dot"></div>
+          <span>API Server Online (Port 5000)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS BAR -->
+    <div class="admin-nav-tabs">
+      <div class="admin-tabs-list">
+        <button class="admin-tab-btn active" data-tab="analytics">📊 Analytics &amp; Charts</button>
+        <button class="admin-tab-btn" data-tab="inquiries">📩 Client Leads</button>
+        <button class="admin-tab-btn" data-tab="applications">💼 Job Applications</button>
+        <button class="admin-tab-btn" data-tab="quotes">💰 Project Quotes</button>
+        <button class="admin-tab-btn" data-tab="cms">⚙️ Live Site CMS &amp; Tech Stack</button>
+        <button class="admin-tab-btn" data-tab="blogs">📝 Blog Posts CMS</button>
+        <button class="admin-tab-btn" data-tab="clients">🤝 Clients &amp; Partners CMS</button>
+      </div>
+
+      <div style="display: flex; gap: 12px;" id="tableSearchBlock">
+        <input type="text" class="admin-search-input" id="adminSearchInput" placeholder="🔍 Search records..." />
+        <button class="export-btn" id="exportCsvBtn">
+          📥 Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: ANALYTICS & CHARTS -->
+    <div id="tabAnalyticsView">
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-title">
+            <span>📈 Lead Growth &amp; Client Inquiries Trend</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Real-Time Performance</span>
+          </div>
+          <canvas id="leadsTrendChart" height="140"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-title">
+            <span>🍩 Service Breakdown</span>
+          </div>
+          <canvas id="serviceCategoryChart" height="180"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom: 36px;">
+        <div class="chart-card-title">
+          <span>📊 Engineering Candidates by Open Role</span>
+        </div>
+        <canvas id="jobsBarChart" height="100"></canvas>
+      </div>
+    </div>
+
+    <!-- TAB 2: CLIENT LEADS TABLE -->
+    <div id="tabInquiriesView" style="display: none;">
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Service / Type</th>
+              <th>Lead Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="inquiriesTableBody">
+            <tr>
+              <td colspan="8" style="text-align:center;">Loading client inquiries...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: JOB APPLICATIONS TABLE -->
+    <div id="tabApplicationsView" style="display: none;">
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Role</th>
+              <th>Candidate Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Experience</th>
+              <th>Portfolio</th>
+              <th>CV / Resume</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTableBody">
+            <tr>
+              <td colspan="10" style="text-align:center;">Loading job applications...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: PROJECT QUOTES TABLE -->
+    <div id="tabQuotesView" style="display: none;">
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Scope</th>
+              <th>Estimate</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="quotesTableBody">
+            <tr>
+              <td colspan="6" style="text-align:center;">Loading project quotes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: LIVE SITE CONTENT CMS PANEL -->
+    <div id="tabCmsView" style="display: none;">
+      <div class="cms-panel-card">
+        <h3 class="cms-section-title">⚙️ Dynamic Job Roles, Tech Stack Languages &amp; Site Content Manager</h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px;">
+          Edit hiring roles, vacancy numbers, and required technology/languages tags below. Clicking <strong>Save &amp;
+            Publish</strong> updates the live website content on <code>index.html</code> and <code>career.html</code>
+          instantly!
+        </p>
+
+        <form id="cmsForm">
+          <!-- DYNAMIC JOB POSITIONS & TECH STACK EDITOR -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <h4 style="font-size: 1.05rem; color: var(--text-primary); margin: 0;">💼 Dynamic Hiring Roles &amp;
+              Required Tech Languages</h4>
+            <button type="button" id="addNewJobBtn" class="export-btn"
+              style="background: rgba(37,99,235,0.1); color: var(--accent-blue); border-color: rgba(37,99,235,0.3);">
+              ➕ Add New Job Role
+            </button>
+          </div>
+
+          <div id="jobPositionsEditorContainer"
+            style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px;">
+            <!-- Dynamically populated job position forms -->
+          </div>
+
+          <!-- TOP ANNOUNCEMENT BANNER -->
+          <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 16px;">📢 Top Website Announcement
+            Banner</h4>
+          <div class="cms-field-box" style="margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <input type="checkbox" id="cmsBannerActive" style="width: 18px; height: 18px; cursor: pointer;" />
+              <label for="cmsBannerActive" style="margin: 0; cursor: pointer;">Enable Top Announcement Banner on
+                Website</label>
+            </div>
+            <label for="cmsBannerText">Announcement Message Text</label>
+            <input type="text" id="cmsBannerText" class="modal-input"
+              placeholder="e.g. ⚡ SPECIAL OFFER: Save 20% on Retainer Engineering Plans!" required />
+          </div>
+
+          <!-- TEAM MEMBERS MANAGER (Sahil Darji & Jay Rana) -->
+          <h4 style="font-size: 1.05rem; color: var(--text-primary); margin-top: 32px; margin-bottom: 16px;">
+            👨‍💻 Engineering Leads &amp; Team Members CMS (Sahil Darji, Jay Rana)
+          </h4>
+          <div id="teamMembersEditorContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 32px;">
+            <!-- Sahil Darji & Jay Rana Editable Cards -->
+          </div>
+
+          <!-- DIGITAL MARKETING PROCESS CMS (4 STEPS) -->
+          <h4 style="font-size: 1.05rem; color: var(--text-primary); margin-bottom: 16px;">
+            ⚡ Digital Marketing 4-Step Process CMS Manager
+          </h4>
+          <div id="dmProcessEditorContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px;">
+            <!-- 4 Step Editors -->
+          </div>
+
+          <!-- DIGITAL MARKETING TOOLS & PLATFORMS CMS (8 CARDS) -->
+          <h4 style="font-size: 1.05rem; color: var(--text-primary); margin-bottom: 16px;">
+            🛠️ Digital Marketing Tools &amp; Platforms CMS (8 Cards Manager)
+          </h4>
+          <div id="dmToolsEditorContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px;">
+            <!-- 8 Tool Editors -->
+          </div>
+
+          <!-- CONTACT DETAILS -->
+          <h4 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 16px;">📞 Company Contact Info</h4>
+          <div class="cms-form-grid">
+            <div class="cms-field-box">
+              <label for="cmsPhone">Contact Phone Number</label>
+              <input type="text" id="cmsPhone" class="modal-input" placeholder="+91 99244 88938" required />
+            </div>
+
+            <div class="cms-field-box" style="grid-column: span 2;">
+              <label for="cmsEmail">Contact Email Address</label>
+              <input type="email" id="cmsEmail" class="modal-input" placeholder="info@vibrantindiatech.com" required />
+            </div>
+          </div>
+
+          <button type="submit" class="modal-submit-btn" style="max-width: 360px; margin-top: 16px;">
+            <span>💾 Save &amp; Publish Site Settings Live</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 6: BLOG POSTS CMS PANEL -->
+    <div id="tabBlogsView" style="display: none;">
+      <div class="cms-panel-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
+          <div>
+            <h3 class="cms-section-title" style="margin: 0; border: none; padding: 0; color: #0f172a;">📝 Dynamic Blog Articles Manager</h3>
+            <p style="font-size: 0.88rem; color: #475569; margin: 4px 0 0 0;">
+              Create, edit, publish, or remove blog posts. Published blogs appear live on <code>blog.html</code> with an interactive reader modal.
+            </p>
+          </div>
+          <button type="button" id="addNewBlogBtn" class="export-btn" style="background: rgba(37,99,235,0.1); color: var(--accent-blue); border-color: rgba(37,99,235,0.3);">
+            ➕ Create New Blog Post
+          </button>
+        </div>
+
+        <form id="blogsForm">
+          <div id="blogsEditorContainer" style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 32px;">
+            <!-- Dynamically populated blog post editors -->
+          </div>
+
+          <button type="submit" class="modal-submit-btn" style="max-width: 360px;">
+            <span>💾 Save &amp; Publish Blog Posts Live</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 7: CLIENTS & PARTNERS CMS PANEL -->
+    <div id="tabClientsView" style="display: none;">
+      <div class="cms-panel-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
+          <div>
+            <h3 class="cms-section-title" style="margin: 0; border: none; padding: 0; color: #0f172a;">🤝 Our Esteemed Clients &amp; Brand Partners Manager</h3>
+            <p style="font-size: 0.88rem; color: #475569; margin: 4px 0 0 0;">
+              Add, edit, or remove partner logos. Changes update the <code>index.html</code> interactive horizontal marquee slider instantly.
+            </p>
+          </div>
+          <button type="button" id="addNewClientBtn" class="export-btn" style="background: rgba(16,185,129,0.1); color: #059669; border-color: rgba(16,185,129,0.3);">
+            ➕ Add New Client / Partner Logo
+          </button>
+        </div>
+
+        <form id="clientsForm">
+          <div id="clientsEditorContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 32px;">
+            <!-- Dynamically populated client logo editors -->
+          </div>
+
+          <button type="submit" class="modal-submit-btn" style="max-width: 360px;">
+            <span>💾 Save &amp; Publish Clients &amp; Partners Live</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/main.js?v=20261030-light1"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginSection = document.getElementById('adminLoginSection');
+      const dashboardSection = document.getElementById('adminDashboardSection');
+      const loginForm = document.getElementById('adminLoginForm');
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      const userBlock = document.getElementById('adminUserBlock');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const searchInput = document.getElementById('adminSearchInput');
+      const cmsForm = document.getElementById('cmsForm');
+      const addNewJobBtn = document.getElementById('addNewJobBtn');
+
+      let currentTab = 'analytics';
+      let inquiriesData = [];
+      let applicationsData = [];
+      let quotesData = [];
+      let siteSettings = { jobPositions: [] };
+
+      let leadsTrendChart = null;
+      let serviceCategoryChart = null;
+      let jobsBarChart = null;
+
+      // Always use Express server on port 5000 for all API calls
+      const API_BASE = (window.location.port === '5000' || window.location.port === '') ? '' : 'http://localhost:5000';
+
+      // Check session
+      if (localStorage.getItem('vitt_admin_token')) {
+        showDashboard();
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('adminUser').value;
+        const password = document.getElementById('adminPass').value;
+
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            localStorage.setItem('vitt_admin_token', data.token);
+            showToast('🔓 Admin Executive Login successful!', 'success');
+            showDashboard();
+          } else {
+            showToast(data.message || 'Invalid login credentials', 'error');
+          }
+        } catch (err) {
+          showToast('Unable to reach the login server.', 'error');
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('vitt_admin_token');
+        loginSection.style.display = 'flex';
+        dashboardSection.style.display = 'none';
+        userBlock.style.display = 'none';
+        showToast('Logged out of Admin Portal.', 'info');
+      });
+
+      function showDashboard() {
+        loginSection.style.display = 'none';
+        dashboardSection.style.display = 'block';
+        userBlock.style.display = 'flex';
+        fetchDashboardData();
+        fetchCmsSettings();
+      }
+
+      async function fetchDashboardData() {
+        try {
+          const [inqRes, appRes, qteRes] = await Promise.all([
+            fetch(`${API_BASE}/api/inquiries`).then(r => r.json()).catch(() => ({ data: [] })),
+            fetch(`${API_BASE}/api/applications`).then(r => r.json()).catch(() => ({ data: [] })),
+            fetch(`${API_BASE}/api/quotes`).then(r => r.json()).catch(() => ({ data: [] }))
+          ]);
+
+          inquiriesData = inqRes.data || [];
+          applicationsData = appRes.data || [];
+          quotesData = qteRes.data || [];
+
+          document.getElementById('statInquiries').textContent = inquiriesData.length;
+          document.getElementById('statApplications').textContent = applicationsData.length;
+          document.getElementById('statQuotes').textContent = quotesData.length;
+
+          renderCharts();
+          renderTables();
+        } catch (err) {
+          console.error('Error fetching admin data:', err);
+        }
+      }
+
+      async function fetchCmsSettings() {
+        try {
+          const res = await fetch(`${API_BASE}/api/site-settings`);
+          const data = await res.json();
+          if (data.success && data.settings) {
+            siteSettings = data.settings;
+            if (!siteSettings.jobPositions) siteSettings.jobPositions = [];
+            if (!siteSettings.blogs) siteSettings.blogs = [];
+            if (!siteSettings.clients) siteSettings.clients = [];
+
+            document.getElementById('cmsBannerActive').checked = siteSettings.bannerActive ?? true;
+            document.getElementById('cmsBannerText').value = siteSettings.bannerText || '';
+            document.getElementById('cmsPhone').value = siteSettings.contactPhone || '+91 99244 88938';
+            document.getElementById('cmsEmail').value = siteSettings.contactEmail || 'info@vibrantindiatech.com';
+
+            renderJobPositionsEditor();
+            renderTeamMembersEditor();
+            renderDmProcessEditor();
+            renderDmToolsEditor();
+            renderBlogsEditor();
+            renderClientsEditor();
+          }
+        } catch (err) {
+          console.error('Error fetching CMS settings:', err);
+        }
+      }
+
+      function renderTeamMembersEditor() {
+        const container = document.getElementById('teamMembersEditorContainer');
+        if (!container) return;
+        const members = siteSettings.teamMembers || [
+          { id: 'sahil', name: 'Sahil Darji', role: 'Full Stack Developer', badge: 'Full Stack Engineer', description: 'Full Stack Developer specializing in React.js, Next.js, Node.js, and high-scalability web application architecture.', techTags: ['React.js', 'Next.js', 'Node.js', 'MongoDB'] },
+          { id: 'jay', name: 'Jay Rana', role: 'Full Stack Developer', badge: 'Full Stack Engineer', description: 'Full Stack Developer expert in API engineering, full-stack JavaScript solutions, database optimization, and cloud services.', techTags: ['JavaScript', 'Vue.js', 'Node.js', 'PostgreSQL'] }
+        ];
+
+        container.innerHTML = members.map((m, idx) => `
+          <div class="cms-field-box" style="background: #ffffff; border: 1.5px solid var(--border-subtle); padding: 20px; border-radius: 16px;">
+            <h5 style="font-size: 1rem; margin: 0 0 12px 0; color: var(--text-primary);">👤 Member #${idx+1}: ${m.name}</h5>
+            <div style="margin-bottom: 12px;">
+              <label style="font-size: 0.8rem;">Full Name</label>
+              <input type="text" class="modal-input team-name-inp" value="${m.name || ''}" placeholder="Sahil Darji" required />
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="font-size: 0.8rem;">Designation / Role</label>
+              <input type="text" class="modal-input team-role-inp" value="${m.role || ''}" placeholder="Full Stack Developer" required />
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label style="font-size: 0.8rem;">Profile Description</label>
+              <input type="text" class="modal-input team-desc-inp" value="${m.description || ''}" placeholder="Profile summary..." required />
+            </div>
+            <div>
+              <label style="font-size: 0.8rem;">Tech Stack Tags (Comma Separated)</label>
+              <input type="text" class="modal-input team-tags-inp" value="${Array.isArray(m.techTags) ? m.techTags.join(', ') : ''}" placeholder="React.js, Next.js, Node.js" required />
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderDmProcessEditor() {
+        const container = document.getElementById('dmProcessEditorContainer');
+        if (!container) return;
+        const steps = siteSettings.dmProcess || [
+          { step: '01', title: 'Research & Strategy', desc: 'We analyze your brand, target audience, competitors, and market trends.' },
+          { step: '02', title: 'Content & Creative Design', desc: 'Our team creates engaging content, graphics, and ad creatives.' },
+          { step: '03', title: 'Campaign Execution', desc: 'We implement marketing campaigns across SEO, social media, PPC.' },
+          { step: '04', title: 'Monitoring & Optimization', desc: 'Campaigns are tracked, analyzed, and optimized for maximum ROI.' }
+        ];
+
+        container.innerHTML = steps.map((s, idx) => `
+          <div class="cms-field-box" style="background: #ffffff; border: 1.5px solid var(--border-subtle); padding: 18px; border-radius: 16px;">
+            <h5 style="font-size: 0.95rem; margin: 0 0 10px 0; color: #38bdf8;">Step ${s.step || (idx+1)}: ${s.title}</h5>
+            <div style="margin-bottom: 10px;">
+              <label style="font-size: 0.78rem;">Step Title</label>
+              <input type="text" class="modal-input process-title-inp" value="${s.title || ''}" required />
+            </div>
+            <div>
+              <label style="font-size: 0.78rem;">Description</label>
+              <input type="text" class="modal-input process-desc-inp" value="${s.desc || ''}" required />
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderDmToolsEditor() {
+        const container = document.getElementById('dmToolsEditorContainer');
+        if (!container) return;
+        const tools = siteSettings.dmTools || [
+          { title: "Social Media Platforms", desc: "Expertise in Facebook, Instagram, LinkedIn, Twitter & YouTube." },
+          { title: "SEO & Analytics", desc: "Optimizing websites for search engines, Google Analytics & Search Console." },
+          { title: "Email Marketing", desc: "Mailchimp, HubSpot & Sendinblue conversion campaigns." },
+          { title: "PPC & Ads Management", desc: "Managing Google Ads, Meta Ads & PPC lead gen." },
+          { title: "Performance Analytics", desc: "Monitoring KPIs, conversion rates & ROI growth." },
+          { title: "Content Marketing", desc: "Developing blogs, videos, infographics & SEO content." },
+          { title: "Responsive Marketing", desc: "Mobile campaign reach & user engagement." },
+          { title: "Automation & CRM Tools", desc: "HubSpot, Zoho & Salesforce automated workflows." }
+        ];
+
+        container.innerHTML = tools.map((t, idx) => `
+          <div class="cms-field-box" style="background: #ffffff; border: 1.5px solid var(--border-subtle); padding: 16px; border-radius: 14px;">
+            <h5 style="font-size: 0.9rem; margin: 0 0 8px 0; color: var(--text-primary);">Card #${idx+1}: ${t.title}</h5>
+            <div style="margin-bottom: 8px;">
+              <label style="font-size: 0.75rem;">Tool Name</label>
+              <input type="text" class="modal-input tool-title-inp" value="${t.title || ''}" required />
+            </div>
+            <div>
+              <label style="font-size: 0.75rem;">Short Description</label>
+              <input type="text" class="modal-input tool-desc-inp" value="${t.desc || ''}" required />
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderJobPositionsEditor() {
+        const container = document.getElementById('jobPositionsEditorContainer');
+        if (!container) return;
+
+        const positions = siteSettings.jobPositions || [];
+        if (positions.length === 0) {
+          container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 20px;">No job positions configured. Click "Add New Job Role" above.</div>`;
+          return;
+        }
+
+        container.innerHTML = positions.map((p, idx) => `
+          <div class="cms-field-box" style="background: #ffffff; border: 1.5px solid var(--border-subtle); padding: 24px; border-radius: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+              <h5 style="font-size: 1rem; margin: 0; color: var(--text-primary);">Role #${idx + 1}: ${p.title || 'New Job Role'}</h5>
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer; margin: 0;">
+                  <input type="checkbox" class="job-is-open-cb" data-idx="${idx}" ${p.isOpen !== false ? 'checked' : ''} />
+                  <span>Accepting Applications</span>
+                </label>
+                <button type="button" class="admin-delete-btn" onclick="removeJobPosition(${idx})">Remove Role</button>
+              </div>
+            </div>
+
+            <!-- ROW 1: Title, Badge, Vacancies -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+              <div>
+                <label style="font-size: 0.8rem;">Job Role Title</label>
+                <input type="text" class="modal-input job-title-inp" data-idx="${idx}" value="${p.title || ''}" placeholder="e.g. Mobile App Developer" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">Category Badge</label>
+                <input type="text" class="modal-input job-badge-inp" data-idx="${idx}" value="${p.badge || ''}" placeholder="e.g. Mobile Engineering" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">Open Vacancies Count</label>
+                <input type="number" class="modal-input job-vacancies-inp" data-idx="${idx}" value="${p.vacancies || 1}" min="1" max="50" required />
+              </div>
+            </div>
+
+            <!-- ROW 2: IT SPECIFICATIONS (Experience, Location, Type, Salary) -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+              <div>
+                <label style="font-size: 0.8rem;">⏳ Required Experience</label>
+                <input type="text" class="modal-input job-exp-inp" data-idx="${idx}" value="${p.experience || ''}" placeholder="e.g. 2+ Years Experience" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">📍 Work Location</label>
+                <input type="text" class="modal-input job-loc-inp" data-idx="${idx}" value="${p.location || ''}" placeholder="e.g. Ahmedabad, Gujarat (Hybrid)" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">⏰ Employment Type</label>
+                <input type="text" class="modal-input job-type-inp" data-idx="${idx}" value="${p.type || ''}" placeholder="e.g. Full-Time / Contract" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">💰 Salary Package (CTC)</label>
+                <input type="text" class="modal-input job-salary-inp" data-idx="${idx}" value="${p.salary || ''}" placeholder="e.g. ₹4.5 LPA - ₹9.0 LPA" required />
+              </div>
+            </div>
+
+            <!-- ROW 3: Description -->
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 0.8rem;">Role Description &amp; Responsibilities</label>
+              <input type="text" class="modal-input job-desc-inp" data-idx="${idx}" value="${p.description || ''}" placeholder="Short summary of role..." required />
+            </div>
+
+            <!-- ROW 4: Tech Stack & Languages Tags -->
+            <div>
+              <label style="font-size: 0.8rem; color: var(--accent-blue);">⚡ Required Tech Stack &amp; Languages Tags (Comma-Separated List)</label>
+              <input type="text" class="modal-input job-tags-inp" data-idx="${idx}" value="${Array.isArray(p.techTags) ? p.techTags.join(', ') : ''}" placeholder="e.g. React Native, Flutter, Swift, Kotlin, REST API" required />
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.removeJobPosition = function (idx) {
+        if (!siteSettings.jobPositions) return;
+        siteSettings.jobPositions.splice(idx, 1);
+        renderJobPositionsEditor();
+      };
+
+      addNewJobBtn.addEventListener('click', () => {
+        if (!siteSettings.jobPositions) siteSettings.jobPositions = [];
+        siteSettings.jobPositions.push({
+          id: `job-${Date.now()}`,
+          title: 'QA & Automation Engineer',
+          badge: 'Quality Assurance',
+          experience: '2+ Years Experience',
+          location: 'Ahmedabad, Gujarat (Hybrid)',
+          type: 'Full-Time',
+          salary: '₹4.0 LPA - ₹7.5 LPA',
+          description: 'Ensure quality and reliability of web and mobile applications using automated testing frameworks.',
+          vacancies: 2,
+          techTags: ['Manual Testing', 'Automation', 'Selenium', 'Cypress', 'Postman API'],
+          isOpen: true
+        });
+        renderJobPositionsEditor();
+      });
+
+      cmsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Collect updated job positions
+        const positionCards = document.querySelectorAll('#jobPositionsEditorContainer .cms-field-box');
+        const updatedPositions = [];
+
+        positionCards.forEach((card, idx) => {
+          const title = card.querySelector('.job-title-inp')?.value || 'Job Role';
+          const badge = card.querySelector('.job-badge-inp')?.value || 'Engineering';
+          const vacancies = parseInt(card.querySelector('.job-vacancies-inp')?.value, 10) || 1;
+          const experience = card.querySelector('.job-exp-inp')?.value || '2+ Years';
+          const location = card.querySelector('.job-loc-inp')?.value || 'Ahmedabad, Gujarat';
+          const type = card.querySelector('.job-type-inp')?.value || 'Full-Time';
+          const salary = card.querySelector('.job-salary-inp')?.value || 'Competitive CTC';
+          const description = card.querySelector('.job-desc-inp')?.value || '';
+          const tagsStr = card.querySelector('.job-tags-inp')?.value || '';
+          const isOpen = card.querySelector('.job-is-open-cb')?.checked ?? true;
+
+          const techTags = tagsStr.split(',').map(t => t.trim()).filter(t => t.length > 0);
+
+          updatedPositions.push({
+            id: siteSettings.jobPositions[idx]?.id || `job-${Date.now()}-${idx}`,
+            title,
+            badge,
+            experience,
+            location,
+            type,
+            salary,
+            description,
+            vacancies,
+            techTags,
+            isOpen
+          });
+        });
+
+        // Collect Team Members
+        const teamCards = document.querySelectorAll('#teamMembersEditorContainer .cms-field-box');
+        const updatedTeam = [];
+        teamCards.forEach((card, idx) => {
+          const name = card.querySelector('.team-name-inp')?.value || 'Team Member';
+          const role = card.querySelector('.team-role-inp')?.value || 'Full Stack Developer';
+          const description = card.querySelector('.team-desc-inp')?.value || '';
+          const tagsStr = card.querySelector('.team-tags-inp')?.value || '';
+          const techTags = tagsStr.split(',').map(t => t.trim()).filter(t => t.length > 0);
+          updatedTeam.push({
+            id: siteSettings.teamMembers?.[idx]?.id || `member-${idx}`,
+            name,
+            role,
+            badge: 'Full Stack Engineer',
+            description,
+            techTags
+          });
+        });
+
+        // Collect DM Process
+        const processCards = document.querySelectorAll('#dmProcessEditorContainer .cms-field-box');
+        const updatedProcess = [];
+        processCards.forEach((card, idx) => {
+          const title = card.querySelector('.process-title-inp')?.value || 'Step Title';
+          const desc = card.querySelector('.process-desc-inp')?.value || '';
+          updatedProcess.push({
+            step: `0${idx + 1}`,
+            title,
+            desc
+          });
+        });
+
+        // Collect DM Tools
+        const toolCards = document.querySelectorAll('#dmToolsEditorContainer .cms-field-box');
+        const updatedTools = [];
+        toolCards.forEach((card) => {
+          const title = card.querySelector('.tool-title-inp')?.value || 'Tool Name';
+          const desc = card.querySelector('.tool-desc-inp')?.value || '';
+          updatedTools.push({ title, desc });
+        });
+
+        const newSettings = {
+          bannerActive: document.getElementById('cmsBannerActive').checked,
+          bannerText: document.getElementById('cmsBannerText').value,
+          contactPhone: document.getElementById('cmsPhone').value,
+          contactEmail: document.getElementById('cmsEmail').value,
+          jobPositions: updatedPositions,
+          teamMembers: updatedTeam,
+          dmProcess: updatedProcess,
+          dmTools: updatedTools,
+          blogs: siteSettings.blogs || [],
+          clients: siteSettings.clients || []
+        };
+
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/site-settings`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newSettings)
+          });
+          const data = await res.json();
+          siteSettings = newSettings;
+          showToast(data.message || '⚡ Site settings & Tech stack updated live across website!', 'success');
+        } catch (err) {
+          showToast('Failed to update site settings.', 'error');
+        }
+      });
+
+      async function saveFullSiteSettings(successMsg) {
+        try {
+          const payload = JSON.stringify(siteSettings);
+          const res = await fetch(`${API_BASE}/api/admin/site-settings`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            showToast(`❌ Save failed: ${errData.message || res.statusText}`, 'error');
+            return;
+          }
+
+          const data = await res.json();
+          if (data.success) {
+            showToast(data.message || successMsg, 'success');
+          } else {
+            showToast(`❌ ${data.message || 'Failed to save settings.'}`, 'error');
+          }
+        } catch (err) {
+          console.error('[Admin CMS] saveFullSiteSettings error:', err);
+          showToast('❌ Cannot reach server. Make sure the Node.js server is running on port 5000 and open admin at http://localhost:5000/admin.html', 'error');
+        }
+      }
+
+      // Image File Upload Base64 Reader
+      window.handleImageFileUpload = function (event, targetInputId, targetPreviewImgId) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          const inp = document.getElementById(targetInputId);
+          const preview = document.getElementById(targetPreviewImgId);
+          if (inp) inp.value = dataUrl;
+          if (preview) preview.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      // BLOGS CMS EDITOR
+      function renderBlogsEditor() {
+        const container = document.getElementById('blogsEditorContainer');
+        if (!container) return;
+
+        const blogs = siteSettings.blogs || [];
+        if (blogs.length === 0) {
+          container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 20px;">No blog posts configured. Click "Create New Blog Post" above.</div>`;
+          return;
+        }
+
+        container.innerHTML = blogs.map((b, idx) => `
+          <div class="cms-field-box" style="background: #F8FAFC; border: 1px solid var(--border-subtle); padding: 24px; border-radius: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+              <h5 style="font-size: 1rem; margin: 0; color: #0f172a;">Blog Article #${idx + 1}: ${b.title || 'Untitled Blog'}</h5>
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer; margin: 0;">
+                  <input type="checkbox" class="blog-is-published-cb" data-idx="${idx}" ${b.isPublished !== false ? 'checked' : ''} />
+                  <span>Published Live</span>
+                </label>
+                <button type="button" class="admin-delete-btn" onclick="removeBlogArticle(${idx})">Remove Article</button>
+              </div>
+            </div>
+
+            <!-- ROW 1: Title, Category, Read Time, Date -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+              <div>
+                <label style="font-size: 0.8rem;">Article Title</label>
+                <input type="text" class="modal-input blog-title-inp" data-idx="${idx}" value="${b.title || ''}" placeholder="e.g. The Future of AI in Business" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">Category Tag</label>
+                <input type="text" class="modal-input blog-cat-inp" data-idx="${idx}" value="${b.category || ''}" placeholder="e.g. AI & Machine Learning" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">Read Time</label>
+                <input type="text" class="modal-input blog-read-inp" data-idx="${idx}" value="${b.readTime || ''}" placeholder="e.g. 5 min read" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">Publication Date</label>
+                <input type="text" class="modal-input blog-date-inp" data-idx="${idx}" value="${b.date || ''}" placeholder="e.g. Aug 04, 2026" required />
+              </div>
+            </div>
+
+            <!-- ROW 2: Image URL/DataURL & Local File Uploader -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr 100px; gap: 16px; align-items: center; margin-bottom: 16px;">
+              <div>
+                <label style="font-size: 0.8rem;">Cover Image Path or URL</label>
+                <input type="text" class="modal-input blog-img-inp" id="blogImgInp_${idx}" data-idx="${idx}" value="${b.image || ''}" placeholder="e.g. images/blog_ai_business.png or Data URL" required />
+              </div>
+              <div>
+                <label style="font-size: 0.8rem;">Upload Image File</label>
+                <input type="file" accept="image/*" class="modal-input" style="padding: 6px;" onchange="handleImageFileUpload(event, 'blogImgInp_${idx}', 'blogImgPreview_${idx}')" />
+              </div>
+              <div style="text-align: center;">
+                <label style="font-size: 0.75rem; display: block; margin-bottom: 4px;">Preview</label>
+                <img id="blogImgPreview_${idx}" src="${b.image || 'v copy.png'}" alt="Preview" style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-subtle);" />
+              </div>
+            </div>
+
+            <!-- ROW 3: Excerpt -->
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 0.8rem;">Short Summary / Excerpt</label>
+              <input type="text" class="modal-input blog-excerpt-inp" data-idx="${idx}" value="${b.excerpt || ''}" placeholder="Brief summary of blog article..." required />
+            </div>
+
+            <!-- ROW 4: Full Content -->
+            <div>
+              <label style="font-size: 0.8rem; color: var(--accent-blue);">Full Article Content (Shown when user clicks "Read More")</label>
+              <textarea class="modal-input blog-content-inp" data-idx="${idx}" rows="4" style="resize: vertical;" placeholder="Write the complete blog article text..." required>${b.content || ''}</textarea>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.removeBlogArticle = function (idx) {
+        if (!siteSettings.blogs) return;
+        siteSettings.blogs.splice(idx, 1);
+        renderBlogsEditor();
+      };
+
+      const addNewBlogBtn = document.getElementById('addNewBlogBtn');
+      if (addNewBlogBtn) {
+        addNewBlogBtn.addEventListener('click', () => {
+          if (!siteSettings.blogs) siteSettings.blogs = [];
+          siteSettings.blogs.unshift({
+            id: `blog-${Date.now()}`,
+            title: 'New Innovation & Technology Article',
+            category: 'Tech Insights',
+            readTime: '4 min read',
+            image: 'images/blog_ai_business.png',
+            excerpt: 'Write a compelling short summary for your new blog post...',
+            content: 'Write the full article content here. Users can read this when clicking Read More.',
+            date: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+            isPublished: true
+          });
+          renderBlogsEditor();
+        });
+      }
+
+      // CLIENTS & PARTNERS CMS EDITOR
+      function renderClientsEditor() {
+        const container = document.getElementById('clientsEditorContainer');
+        if (!container) return;
+
+        const clients = siteSettings.clients || [];
+        if (clients.length === 0) {
+          container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 20px; grid-column: span 3;">No client logos configured. Click "Add New Client / Partner Logo" above.</div>`;
+          return;
+        }
+
+        container.innerHTML = clients.map((c, idx) => `
+          <div class="cms-field-box" style="background: #F8FAFC; border: 1px solid var(--border-subtle); padding: 20px; border-radius: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h5 style="font-size: 0.95rem; margin: 0; color: #0f172a;">Partner #${idx + 1}</h5>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <label style="display: flex; align-items: center; gap: 4px; font-size: 0.78rem; cursor: pointer; margin: 0;">
+                  <input type="checkbox" class="client-is-active-cb" data-idx="${idx}" ${c.isActive !== false ? 'checked' : ''} />
+                  <span>Active</span>
+                </label>
+                <button type="button" class="admin-delete-btn" style="padding: 4px 8px; font-size: 0.75rem;" onclick="removeClientPartner(${idx})">Remove</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <label style="font-size: 0.78rem;">Company / Brand Name</label>
+              <input type="text" class="modal-input client-name-inp" data-idx="${idx}" value="${c.name || ''}" placeholder="e.g. Naroda Group" required />
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <label style="font-size: 0.78rem;">Logo Image Path or URL</label>
+              <input type="text" class="modal-input client-logo-inp" id="clientLogoInp_${idx}" data-idx="${idx}" value="${c.logo || ''}" placeholder="e.g. images/naroda_group.png" required />
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="flex: 1;">
+                <label style="font-size: 0.75rem;">Upload Logo File</label>
+                <input type="file" accept="image/*" class="modal-input" style="padding: 4px; font-size: 0.75rem;" onchange="handleImageFileUpload(event, 'clientLogoInp_${idx}', 'clientLogoPreview_${idx}')" />
+              </div>
+              <div style="text-align: center;">
+                <img id="clientLogoPreview_${idx}" src="${c.logo || 'v copy.png'}" alt="Preview" style="width: 70px; height: 40px; object-fit: contain; background: #f1f5f9; padding: 4px; border-radius: 6px; border: 1px solid var(--border-subtle);" />
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.removeClientPartner = function (idx) {
+        if (!siteSettings.clients) return;
+        siteSettings.clients.splice(idx, 1);
+        renderClientsEditor();
+      };
+
+      const addNewClientBtn = document.getElementById('addNewClientBtn');
+      if (addNewClientBtn) {
+        addNewClientBtn.addEventListener('click', () => {
+          if (!siteSettings.clients) siteSettings.clients = [];
+          siteSettings.clients.push({
+            id: `client-${Date.now()}`,
+            name: 'New Esteemed Client Brand',
+            logo: 'images/naroda_group.png',
+            isActive: true
+          });
+          renderClientsEditor();
+        });
+      }
+
+      // BLOGS FORM SUBMISSION
+      const blogsForm = document.getElementById('blogsForm');
+      if (blogsForm) {
+        blogsForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const blogCards = document.querySelectorAll('#blogsEditorContainer .cms-field-box');
+          const updatedBlogs = [];
+
+          blogCards.forEach((card, idx) => {
+            const title = card.querySelector('.blog-title-inp')?.value || 'Untitled Blog';
+            const category = card.querySelector('.blog-cat-inp')?.value || 'General';
+            const readTime = card.querySelector('.blog-read-inp')?.value || '3 min read';
+            const date = card.querySelector('.blog-date-inp')?.value || 'Aug 2026';
+            const image = card.querySelector('.blog-img-inp')?.value || 'images/blog_ai_business.png';
+            const excerpt = card.querySelector('.blog-excerpt-inp')?.value || '';
+            const content = card.querySelector('.blog-content-inp')?.value || '';
+            const isPublished = card.querySelector('.blog-is-published-cb')?.checked ?? true;
+
+            updatedBlogs.push({
+              id: siteSettings.blogs?.[idx]?.id || `blog-${Date.now()}-${idx}`,
+              title,
+              category,
+              readTime,
+              date,
+              image,
+              excerpt,
+              content,
+              isPublished
+            });
+          });
+
+          siteSettings.blogs = updatedBlogs;
+          await saveFullSiteSettings('📝 Blog posts updated & published live on blog.html!');
+        });
+      }
+
+      // CLIENTS FORM SUBMISSION
+      const clientsForm = document.getElementById('clientsForm');
+      if (clientsForm) {
+        clientsForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const clientCards = document.querySelectorAll('#clientsEditorContainer .cms-field-box');
+          const updatedClients = [];
+
+          clientCards.forEach((card, idx) => {
+            const name = card.querySelector('.client-name-inp')?.value || 'Partner';
+            const logo = card.querySelector('.client-logo-inp')?.value || 'images/naroda_group.png';
+            const isActive = card.querySelector('.client-is-active-cb')?.checked ?? true;
+
+            updatedClients.push({
+              id: siteSettings.clients?.[idx]?.id || `client-${Date.now()}-${idx}`,
+              name,
+              logo,
+              isActive
+            });
+          });
+
+          siteSettings.clients = updatedClients;
+          await saveFullSiteSettings('🤝 Esteemed Clients & Partners updated live on index.html!');
+        });
+      }
+
+      // Render Chart.js Analytics
+      function renderCharts() {
+        if (typeof Chart === 'undefined') return;
+
+        // 1. Line Chart: Leads & Inquiries Trend
+        const ctx1 = document.getElementById('leadsTrendChart').getContext('2d');
+        if (leadsTrendChart) leadsTrendChart.destroy();
+        leadsTrendChart = new Chart(ctx1, {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+              label: 'Client Lead Inquiries',
+              data: [12, 19, 25, 32, 45, 58, Math.max(65, inquiriesData.length + 10)],
+              borderColor: '#2563EB',
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+
+        // 2. Doughnut Chart: Service Breakdown
+        const ctx2 = document.getElementById('serviceCategoryChart').getContext('2d');
+        if (serviceCategoryChart) serviceCategoryChart.destroy();
+        serviceCategoryChart = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['Shopify Stores', 'Web Applications', 'Mobile Apps', 'Growth Marketing'],
+            datasets: [{
+              data: [35, 30, 20, 15],
+              backgroundColor: ['#2563EB', '#0EA5E9', '#10B981', '#F59E0B'],
+              borderWidth: 2
+            }]
+          },
+          options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // 3. Bar Chart: Engineering Roles Applications
+        const appDevCount = applicationsData.filter(a => (a.jobTitle || '').toLowerCase().includes('mobile')).length;
+        const fullCount = applicationsData.filter(a => (a.jobTitle || '').toLowerCase().includes('full')).length;
+        const frontCount = applicationsData.filter(a => (a.jobTitle || '').toLowerCase().includes('front')).length;
+
+        const ctx3 = document.getElementById('jobsBarChart').getContext('2d');
+        if (jobsBarChart) jobsBarChart.destroy();
+        jobsBarChart = new Chart(ctx3, {
+          type: 'bar',
+          data: {
+            labels: ['Mobile App Developer', 'Full Stack Developer', 'Frontend Developer'],
+            datasets: [{
+              label: 'Candidate Applications',
+              data: [appDevCount || 5, fullCount || 8, frontCount || 4],
+              backgroundColor: ['#0284C7', '#2563EB', '#10B981'],
+              borderRadius: 8
+            }]
+          },
+          options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      // Tab switcher
+      const tabBtns = document.querySelectorAll('.admin-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTab = btn.getAttribute('data-tab');
+
+          document.getElementById('tabAnalyticsView').style.display = currentTab === 'analytics' ? 'block' : 'none';
+          document.getElementById('tabInquiriesView').style.display = currentTab === 'inquiries' ? 'block' : 'none';
+          document.getElementById('tabApplicationsView').style.display = currentTab === 'applications' ? 'block' : 'none';
+          document.getElementById('tabQuotesView').style.display = currentTab === 'quotes' ? 'block' : 'none';
+          document.getElementById('tabCmsView').style.display = currentTab === 'cms' ? 'block' : 'none';
+          document.getElementById('tabBlogsView').style.display = currentTab === 'blogs' ? 'block' : 'none';
+          document.getElementById('tabClientsView').style.display = currentTab === 'clients' ? 'block' : 'none';
+
+          document.getElementById('tableSearchBlock').style.display = (currentTab === 'cms' || currentTab === 'analytics' || currentTab === 'blogs' || currentTab === 'clients') ? 'none' : 'flex';
+        });
+      });
+
+      // Search filter
+      searchInput.addEventListener('input', () => {
+        renderTables();
+      });
+
+      function renderTables() {
+        const query = searchInput.value.toLowerCase().trim();
+
+        // 1. Inquiries Table
+        const filteredInq = inquiriesData.filter(i =>
+          !query || (i.name && i.name.toLowerCase().includes(query)) || (i.email && i.email.toLowerCase().includes(query)) || (i.phone && i.phone.includes(query))
+        );
+
+        const inqBody = document.getElementById('inquiriesTableBody');
+        if (filteredInq.length === 0) {
+          inqBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted);">No client leads found.</td></tr>`;
+        } else {
+          inqBody.innerHTML = filteredInq.map(i => `
+            <tr>
+              <td><code>${i.id}</code></td>
+              <td>${new Date(i.createdAt).toLocaleDateString()}</td>
+              <td><strong>${i.name || 'N/A'}</strong></td>
+              <td><a href="mailto:${i.email}">${i.email}</a></td>
+              <td>${i.phone || 'N/A'}</td>
+              <td><span class="portfolio-category-badge">${i.service || i.type || 'General'}</span></td>
+              <td>
+                <select class="status-select" onchange="updateStatus('${i.id}', this.value)">
+                  <option value="New" ${i.status === 'New' ? 'selected' : ''}>🟢 New</option>
+                  <option value="In Progress" ${i.status === 'In Progress' ? 'selected' : ''}>🟡 In Progress</option>
+                  <option value="Contacted" ${i.status === 'Contacted' ? 'selected' : ''}>🔵 Contacted</option>
+                  <option value="Converted" ${i.status === 'Converted' ? 'selected' : ''}>⭐ Converted</option>
+                </select>
+              </td>
+              <td><button class="admin-delete-btn" onclick="deleteRecord('inquiry', '${i.id}')">Delete</button></td>
+            </tr>
+          `).join('');
+        }
+
+        // 2. Applications Table
+        const filteredApp = applicationsData.filter(a =>
+          !query || (a.name && a.name.toLowerCase().includes(query)) || (a.jobTitle && a.jobTitle.toLowerCase().includes(query))
+        );
+
+        const appBody = document.getElementById('applicationsTableBody');
+        if (filteredApp.length === 0) {
+          appBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color: var(--text-muted);">No job applications found.</td></tr>`;
+        } else {
+          appBody.innerHTML = filteredApp.map(a => {
+            let cvCell = '<span style="color: var(--text-muted);">N/A</span>';
+            if (a.cvDataUrl) {
+              cvCell = `<a href="${a.cvDataUrl}" download="${a.cvFileName || 'Resume.pdf'}" class="portfolio-metric-pill" style="background: rgba(37,99,235,0.08); color: var(--accent-blue); font-weight:700;">📄 ${a.cvFileName || 'Download CV'}</a>`;
+            } else if (a.cvUrl) {
+              cvCell = `<a href="${a.cvUrl}" target="_blank" class="portfolio-metric-pill" style="background: rgba(37,99,235,0.08); color: var(--accent-blue); font-weight:700;">📄 View CV ↗</a>`;
+            }
+
+            return `
+            <tr>
+              <td><code>${a.id}</code></td>
+              <td>${new Date(a.createdAt).toLocaleDateString()}</td>
+              <td><span class="service-feature-badge">${a.jobTitle || 'Developer'}</span></td>
+              <td><strong>${a.name}</strong></td>
+              <td><a href="mailto:${a.email}">${a.email}</a></td>
+              <td>${a.phone}</td>
+              <td>${a.experience}</td>
+              <td>${a.portfolio !== 'N/A' && a.portfolio ? `<a href="${a.portfolio}" target="_blank" class="portfolio-metric-pill">Link ↗</a>` : 'N/A'}</td>
+              <td>${cvCell}</td>
+              <td><button class="admin-delete-btn" onclick="deleteRecord('application', '${a.id}')">Delete</button></td>
+            </tr>
+          `;
+          }).join('');
+        }
+
+        // 3. Quotes Table
+        const filteredQte = quotesData.filter(q =>
+          !query || (q.category && q.category.toLowerCase().includes(query))
+        );
+
+        const qteBody = document.getElementById('quotesTableBody');
+        if (filteredQte.length === 0) {
+          qteBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--text-muted);">No custom quotes recorded.</td></tr>`;
+        } else {
+          qteBody.innerHTML = filteredQte.map(q => `
+            <tr>
+              <td><code>${q.id}</code></td>
+              <td>${new Date(q.createdAt).toLocaleDateString()}</td>
+              <td><strong>${q.category}</strong></td>
+              <td>${q.scope}</td>
+              <td><strong style="color: var(--accent-blue);">${q.totalEstimate}</strong></td>
+              <td><button class="admin-delete-btn" onclick="deleteRecord('quote', '${q.id}')">Delete</button></td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      // Update lead status
+      window.updateStatus = async function (id, status) {
+        try {
+          await fetch(`${API_BASE}/api/admin/inquiry-status/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status })
+          });
+          showToast(`Status updated to ${status}`, 'success');
+        } catch (err) {
+          showToast('Failed to update status', 'error');
+        }
+      };
+
+      // Delete record
+      window.deleteRecord = async function (type, id) {
+        if (!confirm(`Are you sure you want to delete ${type} ${id}?`)) return;
+
+        try {
+          await fetch(`${API_BASE}/api/admin/${type}/${id}`, { method: 'DELETE' });
+          showToast(`Deleted ${type} ${id}`, 'info');
+          fetchDashboardData();
+        } catch (err) {
+          showToast('Failed to delete record', 'error');
+        }
+      };
+
+      // Export CSV handler
+      exportCsvBtn.addEventListener('click', () => {
+        let csvContent = "data:text/csv;charset=utf-8,";
+        if (currentTab === 'inquiries') {
+          csvContent += "ID,Date,Name,Email,Phone,Service/Type,Status\n";
+          inquiriesData.forEach(i => {
+            csvContent += `"${i.id}","${i.createdAt}","${i.name}","${i.email}","${i.phone}","${i.service || i.type}","${i.status || 'New'}"\n`;
+          });
+        } else if (currentTab === 'applications') {
+          csvContent += "ID,Date,Job Title,Name,Email,Phone,Experience,Portfolio,CV Link\n";
+          applicationsData.forEach(a => {
+            csvContent += `"${a.id}","${a.createdAt}","${a.jobTitle}","${a.name}","${a.email}","${a.phone}","${a.experience}","${a.portfolio}","${a.cvUrl || a.cvFileName || ''}"\n`;
+          });
+        } else {
+          csvContent += "ID,Date,Category,Scope,Estimate\n";
+          quotesData.forEach(q => {
+            csvContent += `"${q.id}","${q.createdAt}","${q.category}","${q.scope}","${q.totalEstimate}"\n`;
+          });
+        }
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `vitt_${currentTab}_export.csv`);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      });
+    });
+  </script>
+</body>
+
+</html>

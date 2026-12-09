@@ -1,0 +1,78 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Primary Dark Blue Metallic Gradient (#153E75 to #2563EB) -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#153E75"/>
+      <stop offset="50%" stop-color="#1E5BB0"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <!-- Electric Cyan Neon Gradient for Arrow -->
+    <linearGradient id="accentGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#153E75"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <!-- Laser Light Sweep Gradient -->
+    <linearGradient id="sweepGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="50%" stop-color="rgba(56, 189, 248, 0.9)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+
+    <!-- Clip Path for Precision Laser Sweep strictly inside Logo Shapes -->
+    <clipPath id="logoClipPath">
+      <path d="M 70 70 C 45 70, 40 95, 55 120 L 250 440 C 260 455, 270 455, 280 435 L 440 115 C 455 90, 435 70, 400 70 L 310 70 L 250 220 L 170 70 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="allLogoPieces">
+    <!-- Piece 1: Outer Left V Wing Frame -->
+    <g id="piece-1" class="vector-piece">
+      <path d="M 70 70 C 45 70, 40 95, 55 120 L 235 425 C 245 440, 255 440, 265 425 L 290 350 L 170 70 Z" fill="url(#primaryGradient)"/>
+    </g>
+
+    <!-- Piece 2: Left Arm Inner Speed Stripe 1 (Top) -->
+    <g id="piece-2" class="vector-piece">
+      <path d="M 115 95 L 195 235 L 180 235 L 100 95 Z" fill="#38BDF8" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 3: Left Arm Inner Speed Stripe 2 (Middle) -->
+    <g id="piece-3" class="vector-piece">
+      <path d="M 132 125 L 195 235 L 180 235 L 117 125 Z" fill="#60A5FA" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 4: Left Arm Inner Speed Stripe 3 (Bottom) -->
+    <g id="piece-4" class="vector-piece">
+      <path d="M 149 155 L 195 235 L 180 235 L 134 155 Z" fill="#ffffff" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 5: Upward Arrow Stem Shaft -->
+    <g id="piece-5" class="vector-piece">
+      <path d="M 230 380 L 330 170 L 305 170 L 250 380 Z" fill="url(#accentGradient)"/>
+    </g>
+
+    <!-- Piece 6: Sharp Upward Arrow Head (↗) -->
+    <g id="piece-6" class="vector-piece">
+      <path d="M 330 170 L 305 170 L 375 105 L 395 180 L 360 170 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Piece 7: Outer Right V Wing Frame -->
+    <g id="piece-7" class="vector-piece">
+      <path d="M 310 70 L 400 70 C 435 70, 455 90, 440 115 L 275 425 C 265 440, 245 440, 235 415 L 365 140 L 310 70 Z" fill="url(#primaryGradient)"/>
+    </g>
+
+    <!-- Piece 8: Lower Right Outer Speed Hashes Group (3 Parallel Slanted Hashes) -->
+    <g id="piece-8" class="vector-piece">
+      <path d="M 310 330 L 332 375 L 320 375 L 298 330 Z M 330 290 L 354 340 L 342 340 L 318 290 Z M 350 250 L 376 305 L 364 305 L 338 250 Z" fill="#38BDF8" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 9: Base Sharp V Apex Center Anchor -->
+    <g id="piece-9" class="vector-piece">
+      <path d="M 220 400 C 235 445, 265 445, 280 400 L 290 365 L 210 365 Z" fill="#60A5FA"/>
+    </g>
+  </g>
+
+  <rect id="sweepGradientRect" class="gradient-sweep-rect" clip-path="url(#logoClipPath)" x="-300" y="0" width="300" height="500" fill="url(#sweepGradient)"/>
+</svg>

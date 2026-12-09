@@ -1,0 +1,92 @@
+/* Careers hero in the site's light blue / electric blue palette. */
+.career-page {
+  --bg-surface: #fff; --bg-card: #fff; --bg-dark: #f8fafc;
+  --text-primary: #142132; --text-secondary: #52657d;
+  --border-subtle: rgba(15,23,42,.08);
+}
+.career-shell { width: calc(100% - 80px); max-width: 1480px; margin: 0 auto; }
+.career-hero {
+  position: relative; padding: 150px 0 70px; overflow: hidden;
+  background: radial-gradient(ellipse at 15% 95%, rgba(8,102,255,.09), transparent 60%),
+    linear-gradient(115deg,#f8fbff,#e6f1ff 68%,#f1f7ff);
+}
+.career-hero::after {
+  content: ""; position: absolute; left: -40px; bottom: -80px; width: 260px; height: 200px;
+  background: repeating-linear-gradient(65deg,transparent 0 16px,rgba(8,102,255,.08) 16px 17px);
+  transform: rotate(-8deg); pointer-events: none;
+}
+.career-hero-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 56px; align-items: center; position: relative; z-index: 1; }
+.career-hero-copy { min-width: 0; padding-left: 28px; border-left: 4px solid #0866ff; }
+.career-hero-eyebrow { color: #0866ff; font-size: 11px; font-weight: 800; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 20px; }
+#career-hero-title { font-family: 'Bebas Neue','Anton',sans-serif; font-size: clamp(64px,5.2vw,96px); font-weight: 400; letter-spacing: .005em; line-height: 1.04; margin: 0 0 24px; text-transform: uppercase; }
+#career-hero-title > span { display: block; white-space: nowrap; }
+.career-headline-outline { color: transparent; -webkit-text-stroke: 1.5px #23588f; }
+.career-headline-solid { color: #142132; }
+.career-headline-solid em { font-style: normal; color: #0866ff; }
+.career-hero-description { color: #52657d; font-size: 15px; line-height: 1.85; margin: 0; max-width: 560px; }
+.career-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.career-hero-actions .career-hero-button {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 54px; min-width: 195px; margin: 0; padding: 15px 20px; border-radius: 9px;
+  font: inherit; font-size: 11px; line-height: 1.5; font-weight: 800; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; width: auto; transition: background .2s ease,color .2s ease;
+}
+.career-hero-actions .career-button-primary { border: 1px solid #0866ff; color: #fff; background: #0866ff; box-shadow: 0 8px 20px rgba(8,102,255,.18); }
+.career-hero-actions .career-button-primary:hover { background: #0056df; color: #fff; }
+.career-hero-actions .career-button-secondary { border: 1px solid #89b1e4; color: #19518f; background: rgba(255,255,255,.7); box-shadow: none; }
+.career-hero-actions .career-button-secondary:hover { background: #fff; color: #0866ff; }
+.career-hero-button > span { font-size: 20px; line-height: 1; }
+.career-hero-button:focus-visible { outline: 3px solid #7faeff; outline-offset: 4px; }
+.career-hero-media { position: relative; min-width: 0; margin: 0; border: 4px solid #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 22px 60px rgba(37,81,133,.14); }
+.career-hero-media > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.career-hero-media::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent,rgba(13,43,79,.38)); pointer-events: none; }
+.career-hero-photo-caption { position: absolute; bottom: 22px; left: 22px; display: flex; align-items: center; gap: 16px; padding: 14px 20px; background: rgba(255,255,255,.95); color: #3d5775; border-left: 3px solid #0866ff; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.6; z-index: 1; }
+.career-hero-photo-caption > span { color: #0866ff; font-size: 30px; font-weight: 700; }
+.career-hero-photo-caption strong { color: #142132; font-weight: 800; }
+.career-hero-perks { padding: 28px 0 48px; background: #f8fbff; }
+.career-perks-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+.career-page #careers, .career-page #hire-talent { scroll-margin-top: 110px; }
+.career-page .hiring-cards-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (max-width: 1050px) {
+  .career-page .hiring-cards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+}
+@media (max-width: 650px) {
+  .career-page .hiring-cards-grid { grid-template-columns: minmax(0,1fr); }
+}
+.career-page #jobApplyModal .career-application-status { font-size: 13px; line-height: 1.6; color: #cbd5e1; margin-top: 10px; }
+.career-page #jobApplyModal .career-application-status[data-state="error"] { color: #fda4af; }
+.career-page #jobApplyModal .career-application-status[data-state="success"] { color: #86efac; }
+@supports not (-webkit-text-stroke: 1px #000) { .career-headline-outline { color: #23588f; } }
+@media (max-width: 1150px) {
+  .career-hero-layout { gap: 32px; }
+  #career-hero-title { font-size: clamp(56px,5.5vw,72px); }
+  .career-hero-copy { padding-left: 22px; }
+  .career-hero-actions .career-hero-button { min-width: 175px; padding: 14px; gap: 14px; font-size: 10px; }
+}
+@media (max-width: 900px) {
+  .career-hero { padding: 125px 0 48px; }
+  .career-hero-layout { grid-template-columns: minmax(0,1fr); gap: 36px; }
+  #career-hero-title { font-size: clamp(60px,10vw,84px); }
+  .career-perks-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .career-shell { width: calc(100% - 40px); }
+  .career-hero-copy { padding-left: 18px; }
+  .career-hero-eyebrow { font-size: 9px; margin-bottom: 16px; }
+  #career-hero-title { font-size: clamp(46px,12.6vw,72px); }
+  .career-hero-description { font-size: 14px; }
+  .career-hero-actions { gap: 12px; margin-top: 24px; }
+  .career-hero-actions .career-hero-button { flex: 1 1 190px; min-width: 0; min-height: 50px; font-size: 11px; }
+  .career-hero-media { border-radius: 15px; }
+  .career-hero-photo-caption { left: 12px; bottom: 12px; padding: 8px 12px; gap: 10px; font-size: 10px; }
+  .career-hero-photo-caption > span { font-size: 24px; }
+  .career-perks-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .career-page .nav-catalog-btn { display: none; }
+  .career-page .nav-container { gap: 10px; }
+  .career-page .nav-brand-text { font-size: 16px; }
+  .career-page .nav-logo-img { height: 28px; }
+  .career-page .nav-hire-btn { padding: 10px 12px; font-size: 11px; }
+  .career-page .nav-hire-btn > svg { display: none; }
+  .career-page #jobApplyModal .job-apply-modal-card { padding: 26px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .career-hero-button { transition: none; } }

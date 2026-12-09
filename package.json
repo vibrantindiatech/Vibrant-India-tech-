@@ -1,0 +1,23 @@
+{
+  "name": "vibrant-india-tech-backend",
+  "version": "1.0.0",
+  "description": "Node.js Express Backend API for Vibrant India Tech Digital Agency",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "api",
+    "web-development",
+    "digital-agency",
+    "vibrant-india-tech"
+  ],
+  "author": "Vibrant India Tech Team",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

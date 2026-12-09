@@ -1,0 +1,74 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#153E75"/>
+      <stop offset="50%" stop-color="#1E5BB0"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <linearGradient id="accentGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#153E75"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="sweepGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="50%" stop-color="rgba(56, 189, 248, 0.9)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+
+    <clipPath id="logoClipPath">
+      <path d="M 80 80 C 50 80, 40 105, 55 135 L 220 425 C 235 450, 265 450, 280 425 L 430 125 C 445 100, 430 80, 390 80 L 320 80 L 250 210 L 180 80 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="allLogoPieces">
+    <!-- Piece 1: Outer Left V Wing Frame (Smooth Curved Corner & Slant) -->
+    <g id="piece-1" class="vector-piece">
+      <path d="M 80 80 C 50 80, 40 105, 55 135 L 220 425 C 230 440, 250 440, 260 425 L 290 350 L 180 80 Z" fill="url(#primaryGradient)"/>
+    </g>
+
+    <!-- Piece 2: Left Speed Stripe 1 (Top Slanted Pill Line) -->
+    <g id="piece-2" class="vector-piece">
+      <path d="M 125 105 L 205 245 L 188 245 L 108 105 Z" fill="#38BDF8" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 3: Left Speed Stripe 2 (Middle Slanted Pill Line) -->
+    <g id="piece-3" class="vector-piece">
+      <path d="M 142 135 L 205 245 L 188 245 L 125 135 Z" fill="#60A5FA" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 4: Left Speed Stripe 3 (Bottom Slanted Pill Line) -->
+    <g id="piece-4" class="vector-piece">
+      <path d="M 158 165 L 205 245 L 188 245 L 141 165 Z" fill="#ffffff" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 5: Upward Arrow Stem Shaft -->
+    <g id="piece-5" class="vector-piece">
+      <path d="M 225 375 L 325 175 L 295 175 L 255 375 Z" fill="url(#accentGradient)"/>
+    </g>
+
+    <!-- Piece 6: Sharp Upward Arrow Head -->
+    <g id="piece-6" class="vector-piece">
+      <path d="M 325 175 L 295 175 L 360 110 L 380 185 L 350 175 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Piece 7: Outer Right V Wing Frame (Smooth Curved Corner & Slant) -->
+    <g id="piece-7" class="vector-piece">
+      <path d="M 310 80 L 390 80 C 420 80, 435 100, 420 125 L 280 405 C 265 430, 240 430, 230 405 L 365 140 L 310 80 Z" fill="url(#primaryGradient)"/>
+    </g>
+
+    <!-- Piece 8: Lower Right Outer Speed Hashes (3 Parallel Slanted Hashes) -->
+    <g id="piece-8" class="vector-piece">
+      <path d="M 310 330 L 330 370 L 318 370 L 298 330 Z M 328 295 L 350 340 L 338 340 L 316 295 Z M 346 260 L 370 310 L 358 310 L 334 260 Z" fill="#38BDF8" opacity="0.95"/>
+    </g>
+
+    <!-- Piece 9: Base Apex Center Anchor (Bottom Rounded Apex Curve) -->
+    <g id="piece-9" class="vector-piece">
+      <path d="M 225 410 C 242 435, 275 435, 290 410 L 300 375 L 215 375 Z" fill="#60A5FA"/>
+    </g>
+  </g>
+
+  <rect id="sweepGradientRect" class="gradient-sweep-rect" clip-path="url(#logoClipPath)" x="-300" y="0" width="300" height="500" fill="url(#sweepGradient)"/>
+</svg>
