@@ -16,6 +16,7 @@ const {
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const publicDir = path.join(__dirname, 'public');
 
 // Enable CORS and JSON body parsing (50mb limit for CMS image uploads)
 app.use(cors());
@@ -23,7 +24,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
 // Serve static frontend files (HTML/CSS/JS/images)
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(publicDir));
 
 // ==========================================
 // ADMIN AUTHENTICATION
@@ -287,12 +288,12 @@ app.get('/api/quotes', (req, res) => {
 
 // Route for /admin.html
 app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin.html'));
+  res.sendFile(path.join(publicDir, 'admin.html'));
 });
 
 // Fallback route: serve index.html for non-API GET requests
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(publicDir, 'index.html'));
 });
 
 // Start Server
